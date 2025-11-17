@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pokemon.name|capitalize }}{% endblock %}
+
+{% block body %}
+<div style="text-align:center; font-family: sans-serif;">
+    <h1>{{ pokemon.name|capitalize }}</h1>
+    <img src="{{ pokemon.sprites.front_default }}" 
+         alt="{{ pokemon.name }}" 
+         style="height: 300px; width: 300px;">
+
+    <button id="infoBtn" type="button">Informations Pokémon</button>
+
+    <div id="info" style="margin-top:20px;"></div>
+</div>
+
+<script>
+document.getElementById('infoBtn').addEventListener('click', async () => {
+    const response = await fetch(window.location.href, { method: 'POST' });
+    const data = await response.json();
+
+    document.getElementById('info').innerHTML = `
+        <h2>Détails :</h2>
+        <p><strong>ID :</strong> ${data.id}</p>
+        <p><strong>Taille :</strong> ${data.height}</p>
+        <p><strong>Poids :</strong> ${data.weight}</p>
+        <p><strong>Types :</strong> ${data.types.join(', ')}</p>
+    `;
+});
+</script>
+{% endblock %}

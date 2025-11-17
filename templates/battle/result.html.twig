@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Résultat du combat{% endblock %}
+
+{% block body %}
+<h1>Résultat du combat #{{ battle.id }}</h1>
+
+<h2>Vainqueur :</h2>
+<p style="font-size: 1.5em; font-weight: bold;">
+    🏆 {{ winner.name }}
+</p>
+
+<a href="{{ path('battle_find') }}" class="btn btn-primary">Nouveau combat</a>
+
+{% endblock %}

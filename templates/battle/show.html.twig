@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Combat #{{ battle.id }}{% endblock %}
+
+{% block body %}
+<h1>Combat #{{ battle.id }}</h1>
+
+<h2>Équipes</h2>
+<p><strong>{{ battle.player1Equipe.name }}</strong> VS <strong>{{ battle.player2Equipe.name }}</strong></p>
+
+<h2>Déroulement du combat</h2>
+<ul>
+    {% for line in log %}
+        <li>{{ line }}</li>
+    {% endfor %}
+</ul>
+
+<a class="btn btn-success" href="{{ path('battle_result', { id: battle.id }) }}">
+    Voir résultat final
+</a>
+{% endblock %}

@@ -9,12 +9,23 @@
 </style>
 
 <div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <h1>Hello</h1>
+    
+    <a href="{{ path('app_create_teams') }}">Create Teams</a>
+    <a href="{{ path('app_dashboard') }}">Dashboard</a>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/lucas/OneDrive/Bureau/Pokemon_Battle_Arena/src/Controller/MyTeamsController.php</code></li>
-        <li>Your template at <code>C:/Users/lucas/OneDrive/Bureau/Pokemon_Battle_Arena/templates/my_teams/index.html.twig</code></li>
-    </ul>
+    <h1>Mes équipes</h1>
+
+    {% if teams is empty %}
+        <p>Vous n'avez aucune équipe.</p>
+    {% else %}
+        <ul>
+            {% for team in teams %}
+                <li>{{ team.name }}</li>
+                <a href="{{ path('app_teams_details') }}">TeamsDetails</a>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
 </div>
 {% endblock %}

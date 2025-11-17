@@ -8,7 +8,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class OpponentSelectionController extends AbstractController
 {
-    #[Route('/opponent/selection', name: 'app_opponent_selection')]
+    #[Route('/opponentSelection', name: 'app_opponent_selection')]
     public function index(): Response
     {
         return $this->render('opponent_selection/index.html.twig', [

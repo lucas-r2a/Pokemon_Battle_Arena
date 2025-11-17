@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Pokémon{% endblock %}
+
+{% block body %}
+<div style="font-family: sans-serif; text-align:center;">
+    <h1>Liste des Pokémon</h1>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+        {% for pokemon in pokemons %}
+            <div style="border: 1px solid #ccc; border-radius: 10px; padding: 10px; width: 150px;">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{{ loop.index }}.png"
+             alt="{{ pokemon.name }}"
+             style="height: 100px; width: 100px;">
+            <p><strong>{{ pokemon.name|capitalize }}</strong></p>
+            <a href="{{ path('app_pokemon_details', {'id': loop.index}) }}">Voir le Pokémon</a>
+            </div>
+        {% endfor %}
+    </div> 
+</div>
+{% endblock %}
+

@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Pokémon{% endblock %}
+
+{% block body %}
+<div style="font-family: sans-serif; text-align:center; margin: 20px;">
+    <h1>
+        Liste des Pokémon pour l'équipe #{{ team.id }}
+        {% if team.name %}
+            - {{ team.name|capitalize }}
+        {% endif %}
+    </h1>
+    <a href="{{ path('app_teams_details') }}">teams details</a>
+
+    {# Affiche les messages de succès #}
+    {% for message in app.flashes('success') %}
+        <div style="color: green; margin-bottom: 10px;">{{ message }}</div>
+    {% endfor %}
+
+    {# Affiche les messages d'erreur #}
+    {% for message in app.flashes('error') %}
+        <div style="color: red; margin-bottom: 10px;">{{ message }}</div>
+    {% endfor %}
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+        {% for pokemon in pokemons %}
+            {# Récupération de l'ID réel du Pokémon à partir de l'URL de l'API #}
+            {% set pokemonId = pokemon.url|split('/')|slice(-2,1)|first %}
+
+            <div style="border: 1px solid #ccc; border-radius: 10px; padding: 10px; width: 150px;">
+                <img 
+                    src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{{ pokemonId }}.png" 
+                    alt="{{ pokemon.name }}" 
+                    style="height: 100px; width: 100px;"
+                >
+                <p><strong>{{ pokemon.name|capitalize }}</strong></p>
+
+                {# Bouton Ajouter Pokémon #}
+                <a 
+                    href="{{ path('app_add_pokemon_to_team', {'pokemonId': pokemonId, 'teamId': team.id}) }}" 
+                    style="display:inline-block; padding:5px 10px; background-color:#3498db; color:white; border-radius:5px; text-decoration:none;"
+                >
+                    Ajouter Pokémon
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

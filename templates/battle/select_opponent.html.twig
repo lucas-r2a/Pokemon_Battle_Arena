@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sélection adversaire{% endblock %}
+
+{% block body %}
+<h1>Votre équipe : {{ playerTeam.name }}</h1>
+
+<h2>Choisir un adversaire :</h2>
+
+<form action="{{ path('battle_start') }}" method="post">
+    <input type="hidden" name="battle_selection[player1]" value="{{ playerTeam.id }}">
+
+    <ul>
+        {% for opponent in opponents %}
+            <li>
+                <label>
+                    <input type="radio" name="battle_selection[player2]" value="{{ opponent.id }}" required>
+                    {{ opponent.name }}
+                </label>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <button type="submit" class="btn btn-primary">Lancer le combat</button>
+</form>
+
+{% endblock %}

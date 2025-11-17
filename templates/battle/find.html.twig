@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Choisir un combat{% endblock %}
+
+{% block body %}
+<h1>Choisir votre équipe</h1>
+
+<ul>
+    {% for team in teams %}
+        <li>
+            {{ team.name }}
+            <a href="{{ path('battle_select_opponent', { team: team.id }) }}">
+                → Choisir adversaire
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
